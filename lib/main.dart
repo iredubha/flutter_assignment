@@ -6,12 +6,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-const cream = Color(0xFFF6F1E7);
-const sage = Color(0xFF8FAE8B);
-const forest = Color(0xFF4F6F52);
+// ───────────────────────── COLORS ─────────────────────────
 
+const cream = Color(0xFFFFF9F0);
+const sage = Color(0xFFA8D5BA);
+const forest = Color(0xFF2F6B4F);
+const sky = Color(0xFF4FA3E0); // water color
+const sun = Color(0xFFFFB84D); // accent color
+const doneGreen = Color(0xFFE2F3E6); // "done" card
+
+const appGradient = LinearGradient(
+  begin: Alignment.topCenter,
+  end: Alignment.bottomCenter,
+  colors: [Color(0xFFFFFBF2), Color(0xFFD8EEDD)],
+);
+
+// soft green shadow
 const softShadow = [
-  BoxShadow(color: Color(0x14000000), blurRadius: 14, offset: Offset(0, 6)),
+  BoxShadow(color: Color(0x1A2F6B4F), blurRadius: 18, offset: Offset(0, 8)),
 ];
 
 /// true  = onboarding plays every time the app starts (good for demos)
@@ -309,9 +321,15 @@ class GrowApp extends StatelessWidget {
     debugShowCheckedModeBanner: false,
     title: 'GrowUp',
     theme: ThemeData(
-      scaffoldBackgroundColor: cream,
-      colorScheme: ColorScheme.fromSeed(seedColor: sage),
+      scaffoldBackgroundColor: const Color(0xFFFFFBF2),
+      colorScheme: ColorScheme.fromSeed(seedColor: forest, surface: cream),
       useMaterial3: true,
+      navigationBarTheme: const NavigationBarThemeData(
+        height: 68,
+        labelTextStyle: WidgetStatePropertyAll(
+          TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+        ),
+      ),
     ),
     home: const SplashScreen(),
   );
@@ -366,13 +384,7 @@ class _SplashScreenState extends State<SplashScreen>
     return Scaffold(
       body: Container(
         width: double.infinity,
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0xFFFBF8F0), Color(0xFFE3ECDA)],
-          ),
-        ),
+        decoration: const BoxDecoration(gradient: appGradient),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -533,13 +545,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final last = page == total - 1;
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0xFFFBF8F0), Color(0xFFE3ECDA)],
-          ),
-        ),
+        decoration: const BoxDecoration(gradient: appGradient),
         child: SafeArea(
           child: Column(
             children: [
@@ -730,7 +736,8 @@ class _IntroPane extends StatelessWidget {
           padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
             color: cream,
-            borderRadius: BorderRadius.circular(28),
+            borderRadius: BorderRadius.circular(30),
+            border: Border.all(color: sage.withValues(alpha: 0.4)),
             boxShadow: const [
               BoxShadow(
                 color: Colors.black26,
@@ -809,14 +816,17 @@ class _EarnPaneState extends State<_EarnPane> {
             children: [
               Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(26),
+                  borderRadius: BorderRadius.circular(30),
                   boxShadow: softShadow,
                 ),
                 child: Material(
-                  color: done ? const Color(0xFFDCE7D8) : Colors.white,
-                  borderRadius: BorderRadius.circular(26),
+                  color: done ? doneGreen : Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(30),
+                    side: BorderSide(color: sage.withValues(alpha: 0.4)),
+                  ),
                   child: InkWell(
-                    borderRadius: BorderRadius.circular(26),
+                    borderRadius: BorderRadius.circular(30),
                     onTap: () {
                       if (done) return;
                       HapticFeedback.mediumImpact();
@@ -893,7 +903,7 @@ class _EarnPaneState extends State<_EarnPane> {
                           style: TextStyle(
                             fontSize: 28,
                             fontWeight: FontWeight.w900,
-                            color: Color(0xFF3F8EDB),
+                            color: sky,
                           ),
                         ),
                       ),
@@ -944,7 +954,7 @@ class _WaterPaneState extends State<_WaterPane> {
           height: 52,
           child: FilledButton.icon(
             style: FilledButton.styleFrom(
-              backgroundColor: const Color(0xFF3F8EDB),
+              backgroundColor: sky,
               foregroundColor: Colors.white,
               disabledBackgroundColor: Colors.black12,
               shape: const StadiumBorder(),
@@ -1447,7 +1457,7 @@ class _RewardCard extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [Color(0xFF9BDCFF), Color(0xFF4A90E2)],
+              colors: [Color(0xFF9BDCFF), sky],
             ),
           ),
           child: const Text('💧', style: TextStyle(fontSize: 32)),
@@ -1513,6 +1523,7 @@ class _StatChip extends StatelessWidget {
     decoration: BoxDecoration(
       color: Colors.white.withValues(alpha: 0.85),
       borderRadius: BorderRadius.circular(20),
+      border: Border.all(color: sage.withValues(alpha: 0.4)),
       boxShadow: softShadow,
     ),
     child: Row(
@@ -1688,13 +1699,7 @@ class _GardenPageState extends State<GardenPage> with TickerProviderStateMixin {
     }
 
     return Container(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFFFBF8F0), Color(0xFFE3ECDA)],
-        ),
-      ),
+      decoration: const BoxDecoration(gradient: appGradient),
       child: Column(
         children: [
           // Stat chips
@@ -1716,14 +1721,17 @@ class _GardenPageState extends State<GardenPage> with TickerProviderStateMixin {
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
             child: Container(
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(26),
+                borderRadius: BorderRadius.circular(30),
                 boxShadow: softShadow,
               ),
               child: Material(
-                color: app.doneToday ? const Color(0xFFDCE7D8) : Colors.white,
-                borderRadius: BorderRadius.circular(26),
+                color: app.doneToday ? doneGreen : Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(30),
+                  side: BorderSide(color: sage.withValues(alpha: 0.4)),
+                ),
                 child: InkWell(
-                  borderRadius: BorderRadius.circular(26),
+                  borderRadius: BorderRadius.circular(30),
                   onTap: _onCardTap,
                   child: Padding(
                     padding: const EdgeInsets.all(14),
@@ -1817,7 +1825,7 @@ class _GardenPageState extends State<GardenPage> with TickerProviderStateMixin {
                 height: 54,
                 child: FilledButton.icon(
                   style: FilledButton.styleFrom(
-                    backgroundColor: const Color(0xFF3F8EDB),
+                    backgroundColor: sky,
                     foregroundColor: Colors.white,
                     disabledBackgroundColor: Colors.black12,
                     shape: const StadiumBorder(),
@@ -2128,7 +2136,8 @@ class _HabitCard extends StatelessWidget {
     padding: const EdgeInsets.all(24),
     decoration: BoxDecoration(
       color: cream,
-      borderRadius: BorderRadius.circular(28),
+      borderRadius: BorderRadius.circular(30),
+      border: Border.all(color: sage.withValues(alpha: 0.4)),
       boxShadow: const [
         BoxShadow(color: Colors.black26, blurRadius: 16, offset: Offset(0, 8)),
       ],
@@ -2306,14 +2315,12 @@ class HabitsPage extends StatelessWidget {
                   boxShadow: softShadow,
                 ),
                 child: Material(
-                  color: h.name == app.chosen
-                      ? const Color(0xFFDCE7D8)
-                      : Colors.white,
+                  color: h.name == app.chosen ? doneGreen : Colors.white,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(22),
                     side: h.name == app.chosen
                         ? const BorderSide(color: forest, width: 1.5)
-                        : BorderSide.none,
+                        : BorderSide(color: sage.withValues(alpha: 0.4)),
                   ),
                   child: ListTile(
                     shape: RoundedRectangleBorder(
@@ -2396,6 +2403,7 @@ class ActivitiesPage extends StatelessWidget {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: sage.withValues(alpha: 0.4)),
                 boxShadow: softShadow,
               ),
               child: ListTile(
@@ -2434,6 +2442,7 @@ class _StatTile extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: sage.withValues(alpha: 0.4)),
         boxShadow: softShadow,
       ),
       child: Column(
@@ -2497,7 +2506,7 @@ class SettingsPage extends StatelessWidget {
         // ── DEMO: time travel (for showing the teacher) ──
         Container(
           decoration: BoxDecoration(
-            color: const Color(0xFFFFF4D6),
+            color: sun.withValues(alpha: 0.2),
             borderRadius: BorderRadius.circular(22),
             boxShadow: softShadow,
           ),
@@ -2543,6 +2552,7 @@ class SettingsPage extends StatelessWidget {
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(22),
+            border: Border.all(color: sage.withValues(alpha: 0.4)),
             boxShadow: softShadow,
           ),
           child: ListTile(
@@ -2560,6 +2570,7 @@ class SettingsPage extends StatelessWidget {
           decoration: BoxDecoration(
             color: Colors.white,
             borderRadius: BorderRadius.circular(22),
+            border: Border.all(color: sage.withValues(alpha: 0.4)),
             boxShadow: softShadow,
           ),
           child: ListTile(
@@ -2734,7 +2745,7 @@ class TreePainter extends CustomPainter {
     final branches = _build(size);
     final visibleDepth = min(maxDepth, 1 + leaves ~/ 4);
     final trunk = Paint()
-      ..color = alive ? const Color(0xFF7A5C45) : const Color(0xFF6E6862)
+      ..color = alive ? const Color(0xFF8B6B52) : const Color(0xFF6E6862)
       ..strokeCap = StrokeCap.round;
 
     for (final b in branches) {
@@ -2754,7 +2765,7 @@ class TreePainter extends CustomPainter {
         final myIdx = idx++;
         if (myIdx >= leaves || b.depth > visibleDepth) continue;
         final color = alive
-            ? Color.lerp(const Color(0xFF9CCB86), forest, base)!
+            ? Color.lerp(const Color(0xFFB6E3A0), const Color(0xFF3E8E5E), base)!
             : Color.lerp(
                 const Color(0xFFB59B5B),
                 const Color(0xFF7A6A55),
@@ -2768,9 +2779,9 @@ class TreePainter extends CustomPainter {
     }
 
     if (alive && streak >= 7 && leaves > 40) {
-      final flower = Paint()..color = const Color(0xFFF4A6B7);
+      final flower = Paint()..color = const Color(0xFFFF9EB5);
       for (final b in branches.where((b) => b.depth == maxDepth)) {
-        canvas.drawCircle(b.b, 4, flower);
+        canvas.drawCircle(b.b, 5, flower);
       }
     }
   }
