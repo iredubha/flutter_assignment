@@ -1,0 +1,1 @@
+{"flutter":{"platforms":{"dart":{"lib/firebase_options.dart":{"projectId":"flutterapp-443cc","configurations":{"ios":"1:928183127258:ios:fd3bf41db51ff1db8e69e3"}}},"ios":{"default":{"projectId":"flutterapp-443cc","appId":"1:928183127258:ios:fd3bf41db51ff1db8e69e3","uploadDebugSymbols":false,"fileOutput":"ios/Runner/GoogleService-Info.plist"}}}}}
