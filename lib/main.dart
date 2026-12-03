@@ -6,12 +6,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-const cream = Color(0xFFF6F1E7);
-const sage = Color(0xFF8FAE8B);
-const forest = Color(0xFF4F6F52);
+const cream = Color(0xFFFAF5EC);
+const sage = Color(0xFF7FB8A4);
+const forest = Color(0xFF2F6F5E);
 
 const softShadow = [
-  BoxShadow(color: Color(0x14000000), blurRadius: 14, offset: Offset(0, 6)),
+  BoxShadow(color: Color(0x1A1F4F44), blurRadius: 18, offset: Offset(0, 8)),
 ];
 
 /// true  = onboarding plays every time the app starts (good for demos)
@@ -370,7 +370,7 @@ class _SplashScreenState extends State<SplashScreen>
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFFFBF8F0), Color(0xFFE3ECDA)],
+            colors: [Color(0xFFFBF8F0), Color(0xFFDDEFE6)],
           ),
         ),
         child: Column(
@@ -407,7 +407,7 @@ class _SplashScreenState extends State<SplashScreen>
                     style: TextStyle(
                       fontSize: 40,
                       fontWeight: FontWeight.w900,
-                      letterSpacing: 1,
+                      letterSpacing: 3,
                       color: forest,
                     ),
                   ),
@@ -474,7 +474,8 @@ class _ShellState extends State<Shell> {
           ),
           bottomNavigationBar: NavigationBar(
             backgroundColor: Colors.white,
-            elevation: 8,
+            height: 68,
+            elevation: 3,
             shadowColor: Colors.black26,
             indicatorColor: sage.withValues(alpha: 0.35),
             selectedIndex: tab,
@@ -537,7 +538,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFFFBF8F0), Color(0xFFE3ECDA)],
+            colors: [Color(0xFFFBF8F0), Color(0xFFDDEFE6)],
           ),
         ),
         child: SafeArea(
@@ -813,7 +814,7 @@ class _EarnPaneState extends State<_EarnPane> {
                   boxShadow: softShadow,
                 ),
                 child: Material(
-                  color: done ? const Color(0xFFDCE7D8) : Colors.white,
+                  color: done ? const Color(0xFFD3EBDF) : Colors.white,
                   borderRadius: BorderRadius.circular(26),
                   child: InkWell(
                     borderRadius: BorderRadius.circular(26),
@@ -1511,8 +1512,9 @@ class _StatChip extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
     decoration: BoxDecoration(
-      color: Colors.white.withValues(alpha: 0.85),
+      color: Colors.white.withValues(alpha: 0.9),
       borderRadius: BorderRadius.circular(20),
+      border: Border.all(color: sage.withValues(alpha: 0.45)),
       boxShadow: softShadow,
     ),
     child: Row(
@@ -1692,7 +1694,7 @@ class _GardenPageState extends State<GardenPage> with TickerProviderStateMixin {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFFFBF8F0), Color(0xFFE3ECDA)],
+          colors: [Color(0xFFEAF4FB), Color(0xFFDDEFE6)],
         ),
       ),
       child: Column(
@@ -1720,7 +1722,7 @@ class _GardenPageState extends State<GardenPage> with TickerProviderStateMixin {
                 boxShadow: softShadow,
               ),
               child: Material(
-                color: app.doneToday ? const Color(0xFFDCE7D8) : Colors.white,
+                color: app.doneToday ? const Color(0xFFD3EBDF) : Colors.white,
                 borderRadius: BorderRadius.circular(26),
                 child: InkWell(
                   borderRadius: BorderRadius.circular(26),
@@ -2307,7 +2309,7 @@ class HabitsPage extends StatelessWidget {
                 ),
                 child: Material(
                   color: h.name == app.chosen
-                      ? const Color(0xFFDCE7D8)
+                      ? const Color(0xFFD3EBDF)
                       : Colors.white,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(22),
@@ -2599,7 +2601,7 @@ class SettingsPage extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         const Center(
-          child: Text('GrowUp v1.5', style: TextStyle(color: Colors.black38)),
+          child: Text('GrowUp v1.7', style: TextStyle(color: Colors.black38)),
         ),
       ],
     );
@@ -2754,7 +2756,7 @@ class TreePainter extends CustomPainter {
         final myIdx = idx++;
         if (myIdx >= leaves || b.depth > visibleDepth) continue;
         final color = alive
-            ? Color.lerp(const Color(0xFF9CCB86), forest, base)!
+            ? Color.lerp(const Color(0xFF8FD1B0), forest, base)!
             : Color.lerp(
                 const Color(0xFFB59B5B),
                 const Color(0xFF7A6A55),
