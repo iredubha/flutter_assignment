@@ -7,6 +7,8 @@ class AuthService {
   final FirebaseFirestore _db = FirebaseFirestore.instance;
   final FirebaseAnalytics _analytics = FirebaseAnalytics.instance;
 
+  Stream<User?> get authChanges => _auth.authStateChanges();
+
   Future<void> register(String name, String email, String password) async {
     try {
       final cred = await _auth.createUserWithEmailAndPassword(
@@ -21,6 +23,10 @@ class AuthService {
         'email': email,
         'photoUrl': '',
         'createdAt': FieldValue.serverTimestamp(),
+        'cubes': 0,
+        'wins': 0,
+        'losses': 0,
+        'matches': 0,
       });
       await _analytics.logSignUp(signUpMethod: 'email_password');
     } on FirebaseAuthException catch (e) {
@@ -50,6 +56,10 @@ class AuthService {
       'name': data['name'] ?? user.displayName ?? 'Хэрэглэгч',
       'email': data['email'] ?? user.email ?? '',
       'photoUrl': data['photoUrl'] ?? '',
+      'cubes': data['cubes'] ?? 0,
+      'wins': data['wins'] ?? 0,
+      'losses': data['losses'] ?? 0,
+      'matches': data['matches'] ?? 0,
     };
   }
 
